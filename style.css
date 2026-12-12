@@ -18,6 +18,48 @@ body {
     width: 100%;
 }
 
+/* v0.0.1 Winter Countdown Banner */
+.winter-banner {
+    background: linear-gradient(90deg, #1e3a5f, #2b5876, #1e3a5f);
+    border: 1px solid #74c7ec;
+    color: #e0f2fe;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(116, 199, 236, 0.15);
+    text-align: center;
+}
+
+.winter-text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+#winter-countdown {
+    color: #89dceb;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.snowflake {
+    font-size: 1.2rem;
+    animation: pulseSnow 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseSnow {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Header & Version Badge */
 header {
     text-align: center;
     margin-bottom: 30px;
@@ -25,6 +67,24 @@ header {
     padding: 20px;
     border-radius: 12px;
     border: 1px solid #313244;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.version-badge {
+    background-color: #313244;
+    color: #89dceb;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid #45475a;
+    cursor: help;
 }
 
 .stats {
@@ -44,10 +104,16 @@ header {
     color: #f9e2af;
 }
 
-/* Coin Section */
+/* Coin Section & Floating Numbers */
 .coin-section {
     text-align: center;
     margin-bottom: 40px;
+}
+
+.coin-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
 }
 
 #coin-btn {
@@ -62,7 +128,6 @@ header {
     cursor: pointer;
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
     transition: transform 0.08s ease, box-shadow 0.08s ease;
-    margin-bottom: 10px;
     user-select: none;
 }
 
@@ -73,6 +138,21 @@ header {
 #coin-btn:active {
     transform: scale(0.94);
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.floating-text {
+    position: absolute;
+    color: #a6e3a1;
+    font-weight: bold;
+    font-size: 1.2rem;
+    pointer-events: none;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    animation: floatUp 0.8s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-55px) scale(1.15); }
 }
 
 /* Shop Section */
@@ -143,7 +223,7 @@ header {
     padding: 15px;
     border-radius: 8px;
     text-align: center;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: bold;
     background: #313244;
     animation: popIn 0.3s ease;
@@ -212,3 +292,30 @@ header {
 .rarity-Rare { border-color: #89b4fa; color: #89b4fa; }
 .rarity-Epic { border-color: #cba6f7; color: #cba6f7; }
 .rarity-Legendary { border-color: #f9e2af; color: #f9e2af; box-shadow: 0 0 12px rgba(249, 226, 175, 0.25); }
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 1px solid #313244;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #7f849c;
+}
+
+.reset-btn {
+    background: transparent;
+    border: 1px solid #f38ba8;
+    color: #f38ba8;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.reset-btn:hover {
+    background: #f38ba8;
+    color: #11111b;
+}

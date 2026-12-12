@@ -3,13 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coin Clicker & Food Boxes</title>
+    <title>Coin Clicker & Food Boxes (v0.0.1)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
+        <!-- v0.0.1 Winter Event Countdown Banner -->
+        <div class="winter-banner">
+            <span class="snowflake">❄️</span>
+            <div class="winter-text">
+                <strong>WINTER EVENT STARTS IN:</strong>
+                <span id="winter-countdown">Loading...</span>
+            </div>
+            <span class="snowflake">❄️</span>
+        </div>
+
         <header>
-            <h1>Coin & Food Collector</h1>
+            <div class="title-row">
+                <h1>Coin & Food Collector</h1>
+                <span class="version-badge" title="Patch v0.0.1: Added Winter Countdown, Auto-Save & Floating Text!">v0.0.1</span>
+            </div>
             <div class="stats">
                 <div class="balance-box">Balance: $<span id="money">0</span></div>
                 <div class="click-power">Click Value: $<span id="click-value">1</span></div>
@@ -19,7 +32,9 @@
         <main>
             <!-- Coin Clicking Section -->
             <section class="coin-section">
-                <button id="coin-btn" title="Click for cash!">$1</button>
+                <div class="coin-wrapper" id="coin-wrapper">
+                    <button id="coin-btn" title="Click for cash!">+$1</button>
+                </div>
                 <p>Click the coin to earn money!</p>
             </section>
 
@@ -49,10 +64,15 @@
             <!-- Unlocked Foods Inventory -->
             <section class="inventory-section">
                 <h2>Unlocked Foods (<span id="unlocked-count">0</span> / <span id="total-count">0</span>)</h2>
-                <p class="subtitle">Each unique food increases your click value!</p>
+                <p class="subtitle">Each unique food permanently increases your click value!</p>
                 <div id="food-grid" class="food-grid"></div>
             </section>
         </main>
+
+        <footer>
+            <span>Patch v0.0.1 • Progress Auto-Saved</span>
+            <button id="reset-btn" class="reset-btn">Reset Save</button>
+        </footer>
     </div>
 
     <script src="script.js"></script>
